@@ -2,10 +2,7 @@
 
 A Java Swing desktop application for tracking employee Time-In and Time-Out logs with permanent SQLite database persistence and CSV export.
 
-## Group Members
-- Icon D. Abayabay
-- Gabino C. Cuadra II
-- Jeun Andrie Bernadas
+
 
 ## Prerequisites
 - **Java JDK 21** (or newer)
