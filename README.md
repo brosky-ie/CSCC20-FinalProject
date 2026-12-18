@@ -1,148 +1,53 @@
-# Human Resource Information System (HRIS)
+# HRIS Attendance Module
 
-## 1. Project Overview
+A Java Swing desktop application for tracking employee Time-In and Time-Out logs with permanent SQLite database persistence and CSV export.
 
-The **Human Resource Information System (HRIS)** is a Java-based application intended for CSCC20 class of 2026-2027, to demonstrate Object-Oriented Programming concepts: Encapsulation, Abstraction, Inheritance, and Polymorphism.
+## Group Members
+- Icon D. Abayabay
+- Gabino C. Cuadra II
+- Jeun Andrie Bernadas
 
-The project's main goal is to create a HR management system for an organization, school, or company. It allows users to perform basic HR operations such as adding, removing, and updating personnel records, as well as managing personnel information.
+## Prerequisites
+- **Java JDK 21** (or newer)
+- Required runtime `.jar` files placed directly inside the `lib/` folder *(do **NOT** download `-javadoc.jar` or `-sources.jar`)*:
+  1. **`sqlite-jdbc-3.55.0.0.jar`** (~13–15 MB)  
+     Download: https://central.sonatype.com/artifact/org.xerial/sqlite-jdbc/3.55.0.0
+  2. **`slf4j-nop-2.0.20.jar`** (~4–6 KB)  
+     Download: https://central.sonatype.com/artifact/org.slf4j/slf4j-nop/2.0.20
+  3. *(Optional)* **`slf4j-api-2.0.20.jar`** (~65–70 KB)  
+     Download: https://central.sonatype.com/artifact/org.slf4j/slf4j-api/2.0.20
 
-## 2. Project Objectives
+## Folder Structure
+- `lib/` — the runtime `.jar` files listed above
+- `database/hris.db` — SQLite database file (auto-created on first run if missing)
+- `bin/` — compiled `.class` files
+- `docs/` — generated Javadoc HTML (`docs/index.html`)
 
-The primary objectives of this project are to:
+## How to Compile & Run (Windows)
 
-- Develop a centralized system for managing personnel information.
-- Implement Object-Oriented Programming principles, including encapsulation, inheritance, abstraction, and polymorphism.
+Open **PowerShell** (or **Command Prompt**) inside the project root folder and run:
 
-- Implement database operations using Java Database Connectivity (JDBC).
-- Separate application logic, database operations, and user interface components.
-- Provide a foundation for developing additional HRIS modules.
-
-## 3. Technologies Used
-
-| Technology | Purpose  |
-|---         |---       |
-| Java       | Primary programming language |
-| Java AWT   | Graphical user interface |
-| SQLite     | Relational database |
-| JavaDoc    | API documentation |
-
-## 4. System Architecture
-
-The application follows a layered architecture to separate responsibilities.
-
-| Layer                 | Responsibility    |
-|---                    |---                |
-| Application (`app`)   | Application entry point and initialization |
-| Models (`models`)     | Represents system entities and their attributes |
-| Services (`services`) | Implements business rules and application logic |
-| DAO (`dao`)           | Handles database operations |
-| Database (`database`) | Manages database connections and initialization |
-| UI (`ui`)             | Provides graphical user interface components |
-
-
-## 5. Project Structure
-
-The project is organized into the following directories:
-
-```text
-HRIS/
-│
-├── src/
-│   └── app/
-│       └── Main.java
-│
-├── models/
-│   ├── Person.java
-│   ├── Personnel.java
-│   ├── ...
-│   └── AdminStaff.java
-│
-├── dao/
-│   └── PersonnelDAO.java
-│
-├── resources/
-│   ├── images/
-│   └── icons/
-│
-├── database/
-│   └── The database file
-│
-├── bin/
-│   └── Compiled Java classes
-│
-├── docs/
-│   └── Generated JavaDoc documentation
-│
-└── README.md
+### 1. Compile (PowerShell)
+```powershell
+javac -cp "lib/*" -d bin (Get-ChildItem -Path . -Recurse -Filter *.java | Where-Object { $_.FullName -notmatch '\\bin\\|\\docs\\' }).FullName
 ```
 
-## 6. Object-Oriented Design
-
-The system uses an inheritance hierarchy to represent individuals and employees.
-
-Person (Abstract Class)
-
-Represents a human individual and contains common personal and contact information.
-
-**Personnel (Concrete Class)**
-
-Extends Person and introduces employment-related information, including:
-
-- Employee number
-- Position 
-- Department
-- Hire date
-- Employment status
-- Government identification numbers
-- Emergency contact information
-
-**Personnel Subclasses**
-
-The system can accommodate different personnel categories through inheritance.
-
-- Teacher
-- AdminStaff
-
-These subclasses can introduce attributes and methods specific to their respective personnel categories.
-
-## 7. Getting Started
-
-### Prerequisites
-
-Before running the application, you will need to have the following installed on your computer:
-
-- Java Development Kit (JDK 17 or later recommended).
-- Java compiler (javac).
-- Java runtime (java).
-- git (https://git-scm.com/)
-- account in github (https://github.com)
-
-
-### Project Compilation
-
-Open terminal (or cmd), and go to the project folder and run the following:
-
-```
-javac -cp "lib/sqlite-jdbc-3.54.1.0.jar" \
--d bin \
--sourcepath . \
-$(find models database dao services ui src -name "*.java")
+### 2. Run (PowerShell or CMD)
+```powershell
+java --enable-native-access=ALL-UNNAMED -cp "bin;lib/*" app.Main
 ```
 
-The -d bin option instructs the Java compiler to place compiled .class files inside the bin directory.
+*(If `bin/` is already compiled, you only need to run step 2.)*
 
-### Running the Main App
-After successful compilation, you can run the application by executing:
-
-
-```
-java --enable-native-access=ALL-UNNAMED \
--cp "bin:lib/*" \
-app.Main
+## Javadoc Documentation
+- **View:** Open `docs/index.html` in any web browser.
+- **Regenerate (PowerShell):**
+```powershell
+$files = (Get-ChildItem -Path . -Recurse -Filter *.java | Where-Object { $_.FullName -notmatch '\\bin\\|\\docs\\' }).FullName
+javadoc -d docs -Xdoclint:none -cp "bin;lib/*" -sourcepath . $files
 ```
 
-### Running javadoc
-
-```
-javadoc -d docs -sourcepath .:src -subpackages models:dao:database:app -author -version
-```
+## Troubleshooting
+- **`No suitable driver found for jdbc:sqlite:database/hris.db`**: Make sure `sqlite-jdbc-3.55.0.0.jar` is directly inside `lib/` and is the plain runtime `.jar` (~14 MB), **not** `-javadoc.jar` or `-sources.jar`.
+- **Empty employee list on launch**: Copy a populated `hris.db` file into `database/` (the app creates an empty schema if no database exists).
+- **Downloads blocked by network/firewall**: Download the `.jar` files manually in your browser from the Maven Central links above and move them into `lib/`.
